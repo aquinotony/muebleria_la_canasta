@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mueblería La Canasta</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilo para el desplazamiento suave */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Separación entre secciones */
+        section {
+            margin-bottom: 50px; 
+        }
+        
+        /* Estilos para la sección de contacto */
+        .contacto-content {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .form-contacto {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .form-contacto input,
+        .form-contacto textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .form-contacto textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .contacto-info {
+            flex: 1;
+            min-width: 300px;
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .contacto-info h3 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .contacto-info p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .contacto-info .btn-2 {
+        color: black;
+    }
+        
+        /* Estilos para las secciones de servicios */
+        .servicio-section {
+            margin-bottom: 50px;
+            padding: 30px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .servicio-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        /* Estilos para el carrito */
+        #carrito {
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 300px;
+            display: none;
+            z-index: 100;
+        }
+        
+        .submenu:hover #carrito {
+            display: block;
+        }
+        
+        #lista-carrito {
+            width: 100%;
+        }
+        
+        #lista-carrito th, #lista-carrito td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .producto-carrito {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Estilos para secciones con imagen */
+        .servicio-con-imagen {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            padding: 30px;
+            background: #f0f0f0;
+            margin-bottom: 60px; /* Aumentado para separación */
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .servicio-texto {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .servicio-imagen {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .servicio-imagen img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Estilos para el footer con redes sociales */
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            transition: background-color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: #E1306C; /* Color de Instagram */
+        }
+        
+        .instagram-logo {
+            width: 30px; /* Aumentado de 24px a 30px */
+            height: 30px; /* Aumentado de 24px a 30px */
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+        
+        /* Aumentar tamaño del logo de Instagram en el botón */
+        .btn-2 .instagram-logo {
+            width: 20px; /* Aumentado de tamaño */
+            height: 20px; /* Aumentado de tamaño */
+        }
+    </style>
+</head>
+<body>
+
+   <header class="header" id="inicio">
+    <div class="menu container">
+        <a href="#" class="logo">La Canasta</a>
+        <input type="checkbox" id="menu">
+        <label for="menu">
+            <img src="imagenes/menu.png" alt="menu">
+        </label>
+
+        <nav class="navbar">
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#diseno-interiores">Diseño de Interiores</a></li>
+                <li><a href="#garantia">Garantía</a></li>
+                <li><a href="#productos">Catálogo</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+        <div>
+            <ul>
+                <li class="submenu">
+                    <img src="imagenes/car.svg" id="img-carrito" alt="Carrito">
+                    <div id="carrito">
+                        <table id="lista-carrito">
+                            <thead>
+                                <tr>
+                                    <th>Imagen</th>
+                                    <th>Nombre</th>
+                                    <th>Precio</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <p id="total-carrito">Total: $0</p>
+                        <a href="#" id="vaciar-carrito" class="btn-2">Vaciar Carrito</a>
+                        <a href="#" id="comprar-carrito" class="btn-1">Comprar</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="header-content container">
+        <div class="header-txt">
+            <h1>Muebles de Calidad</h1>
+            <p>Diseño, confort y durabilidad para tu hogar</p>
+            <a href="#productos" class="btn-1">Ver Catálogo</a>
+        </div>
+        <div class="header-img">
+            <img src="imagenes/right.png" alt="Muebles destacados">
+        </div>
+    </div>
+   </header>
+
+   <section class="servicio-con-imagen container" id="diseno-interiores">
+    <div class="servicio-texto">
+        <h2>Diseño de Interiores</h2>
+        <p>Nuestro servicio de diseño de interiores transforma tus espacios en ambientes únicos y funcionales. 
+           Contamos con un equipo de diseñadores expertos que te ayudarán a:</p>
+        <ul>
+            <li>Seleccionar los muebles perfectos para cada espacio</li>
+            <li>Crear combinaciones de colores y texturas armónicas</li>
+            <li>Optimizar el uso de los espacios</li>
+            <li>Lograr un estilo que refleje tu personalidad</li>
+        </ul>
+        <p>Ofrecemos asesoría gratuita para que puedas visualizar cómo quedarán los muebles en tu hogar antes de comprarlos.</p>
+        <a href="#contacto" class="btn-1">Solicitar asesoría</a>
+    </div>
+    <div class="servicio-imagen">
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Diseño de interiores">
+    </div>
+   </section>
+
+    <main class="product container" id="productos">
+        <h2>Catálogo</h2>
+        <p>Nuestra selección de muebles premium para tu hogar</p>
+        <div class="product-content">
+            <div class="ofert-1">
+                <img src="imagenes/1.png" alt="Sofá Elysium">
+                <div class="product-txt">
+                    <h3>Sofá Elysium</h3>
+                    <p>Tapizado en lino premium</p>
+                    <p class="precio">$4000</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="5" data-nombre="Sofá Elysium" data-precio="4000" data-imagen="imagenes/1.png">Agregar al carrito</a>
+                </div>
+            </div>
+
+            <div class="ofert-1">
+                <img src="imagenes/2.png" alt="Silla Barcelona">
+                <div class="product-txt">
+                    <h3>Silla Barcelona</h3>
+                    <p>Madera de roble macizo</p>
+                    <p class="precio">$3500</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="6" data-nombre="Silla Barcelona" data-precio="3500" data-imagen="imagenes/2.png">Agregar al carrito</a>
+                </div>
+            </div>
+
+            <div class="ofert-1">
+                <img src="imagenes/3.png" alt="Mesa Central">
+                <div class="product-txt">
+                    <h3>Sillon Canario</h3>
+                    <p>Tapizado en razo</p>
+                    <p class="precio">$5000</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="7" data-nombre="Sillon Canario" data-precio="5000" data-imagen="imagenes/3.png">Agregar al carrito</a>
+                </div>
+            </div>
+
+            <div class="ofert-1">
+                <img src="imagenes/4.png" alt="Cama King">
+                <div class="product-txt">
+                    <h3>Cama King</h3>
+                    <p>Estructura en nogal italiano</p>
+                    <p class="precio">$9000</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="8" data-nombre="Cama King" data-precio="9000" data-imagen="imagenes/4.png">Agregar al carrito</a>
+                </div>
+            </div>
+
+            <div class="ofert-1">
+                <img src="imagenes/5.png" alt="Armario Clásico">
+                <div class="product-txt">
+                    <h3>Silla secretarial moderna</h3>
+                    <p>Base de acero inoxidable</p>
+                    <p class="precio">$2200</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="9" data-nombre="Silla secretarial moderna" data-precio="2200" data-imagen="imagenes/5.png">Agregar al carrito</a>
+                </div>
+            </div>
+
+            <div class="ofert-1">
+                <img src="imagenes/6.png" alt="Estantería Modular">
+                <div class="product-txt">
+                    <h3>Silla secretarial tradicional </h3>
+                    <p>Sistema adaptable a cualquier espacio</p>
+                    <p class="precio">$1500</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="11" data-nombre="Silla secretarial tradicional  " data-precio="1500" data-imagen="imagenes/6.png">Agregar al carrito</a>
+                </div>
+            </div>
+
+            <div class="ofert-1">
+                <img src="imagenes/7.png" alt="Estantería Modular">
+                <div class="product-txt">
+                    <h3>Sillon Concha </h3>
+                    <p>Felpa importada color turquesa</p>
+                    <p class="precio">$3000</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="12" data-nombre="Sillon Concha" data-precio="3000" data-imagen="imagenes/7.png">Agregar al carrito</a>
+                </div>
+            </div>
+            
+            <div class="ofert-1">
+                <img src="imagenes/8.png" alt="Estantería Modular">
+                <div class="product-txt">
+                    <h3>Base modular de madera </h3>
+                    <p>Madera de pino con base de acero inoxidable</p>
+                    <p class="precio">$3000</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="13" data-nombre="Base modular de madera" data-precio="3000" data-imagen="imagenes/8.png">Agregar al carrito</a>
+                </div>
+            </div>
+
+            <div class="ofert-1">
+                <img src="imagenes/9.jpg" alt="Estantería Modular">
+                <div class="product-txt">
+                    <h3>Recamara minimalista </h3>
+                    <p>Recamara completa </p>
+                    <p class="precio">$20000</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="14" data-nombre="Recamara minimalista" data-precio="20000" data-imagen="imagenes/9.jpg">Agregar al carrito</a>
+                </div>
+            </div>
+        
+             <div class="ofert-1">
+                <img src="imagenes/10.jpg" alt="Estantería Modular">
+                <div class="product-txt">
+                    <h3>Vanity </h3>
+                    <p>Vanity minimalista </p>
+                    <p class="precio">$15000</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="14" data-nombre="Vanity" data-precio="15000" data-imagen="imagenes/10.jpg">Agregar al carrito</a>
+                </div>
+            </div>
+
+            <div class="ofert-1">
+                <img src="imagenes/11.jpeg" alt="Estantería Modular">
+                <div class="product-txt">
+                    <h3>Sillón duplex </h3>
+                    <p>Tela importada color azul </p>
+                    <p class="precio">$25000</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="14" data-nombre="Sillón duplex" data-precio="25000" data-imagen="imagenes/11.jpeg">Agregar al carrito</a>
+                </div>
+            </div>
+
+            <div class="ofert-1">
+                <img src="imagenes/12.jpg" alt="Estantería Modular">
+                <div class="product-txt">
+                    <h3>Comedor Berlín </h3>
+                    <p>Madera de pino importada</p>
+                    <p class="precio">$35000</p>
+                    <a href="#" class="agregar-carrito btn-3" data-id="14" data-nombre="Comedor Berlín" data-precio="35000" data-imagen="imagenes/12.jpg">Agregar al carrito</a>
+                </div>
+            </div>
+
+          
+
+
+        </div>
+    </main>
+
+    <section class="blog container">
+        <h2>Nuevas Noticias</h2>
+        <p>Mantente informado sobre las últimas tendencias en muebles</p>
+        <div class="blog-content">
+            <div class="blog-1">
+                <img src="imagenes/b1.jpg" alt="Tendencias 2025">
+                <div class="blog-txt">
+                    <p>Las mejores tendencias en muebles que dominarán 2025</p>
+                    <a href="https://www.admagazine.com/articulos/las-tendencias-de-mobiliario-y-decoracion-de-expo-mueble-2025" target="_blank" class="btn-4">Leer más</a>
+                </div>
+            </div>
+
+            <div class="blog-1">
+                <img src="imagenes/b2.jpg" alt="Materiales sustentables">
+                <div class="blog-txt">
+                    <p>Materiales sustentables: el futuro de los muebles</p>
+                    <a href="https://katium.mx/diseno-y-fabricacion-de-muebles-en-2025-principales-tendencias-e-innovaciones/" target="_blank" class="btn-4">Leer más</a>
+                </div>
+            </div>
+
+            <div class="blog-1">
+                <img src="imagenes/b3.jpg" alt="Diseño minimalista">
+                <div class="blog-txt">
+                    <p>El minimalismo inteligente: menos es más en 2025</p>
+                    <a href="https://calligarismexico.com/blogs/noticias/minimalismo-evolucion-y-su-impacto-en-el-diseno-de-interiores-2025?srsltid=AfmBOoo46LWpaOII1kfL13_qYHydtTWtsXFAhkX6y0Fzj5V-vSgD5FNG" target="_blank" class="btn-4">Leer más</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contacto container" id="contacto">
+        <h2>Contacto</h2>
+        <p>¿Tienes preguntas o necesitas asesoría? Escríbenos</p>
+        <div class="contacto-content">
+            <form class="form-contacto">
+                <input type="text" placeholder="Nombre completo" required>
+                <input type="email" placeholder="Correo electrónico" required>
+                <input type="tel" placeholder="Teléfono (opcional)">
+                <select required>
+                    <option value="">Motivo de contacto</option>
+                    <option value="consulta">Consulta general</option>
+                    <option value="diseno">Asesoría en diseño</option>
+                    <option value="garantia">Consulta sobre garantía</option>
+                    <option value="pedido">Seguimiento de pedido</option>
+                </select>
+                <textarea placeholder="Tu mensaje..." required></textarea>
+                <button type="submit" class="btn-1">Enviar mensaje</button>
+            </form>
+            <div class="contacto-info">
+                <h3>Información de contacto</h3>
+                <p><strong>Dirección:</strong> Liverpool 109, Juárez, Cuauhtémoc, 06600 Ciudad de México, CDMX </p>
+                <p><strong>Horario:</strong> Lunes a Sabado 9:00 - 18:00</p>
+                <p><strong>Teléfono:</strong> +52 6646250189</p>
+                <p><strong>Email:</strong> lacanastamuebleria@gmail.com</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/muebleria_lacanasta?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="btn-2">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Instagram_icon.png/2048px-Instagram_icon.png" alt="Instagram" class="instagram-logo" width="30">
+                        Síguenos en Instagram 
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <section class="servicio-con-imagen container" id="garantia">
+    <div class="servicio-texto">
+        <h2>Garantía</h2>
+        <p>Todos nuestros productos cuentan con garantía de 1 año contra defectos de fabricación. Nuestra política de garantía incluye:</p>
+        <ul>
+            <li>Reparación gratuita de defectos durante el primer año</li>
+            <li>Reemplazo del producto si el daño no puede repararse</li>
+            <li>Atención personalizada para resolver cualquier inconveniente</li>
+        </ul>
+        <p>Para hacer válida la garantía, conserva tu ticket de compra y evita malos usos del producto. No cubre daños por uso inadecuado o accidentes.</p>
+    </div>
+    <div class="servicio-imagen">
+        <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Garantía de muebles">
+    </div>
+   </section>
+
+    <footer class="footer container">
+        <div class="link">
+            <h3>La Canasta</h3>
+            <p>Muebles de calidad con diseño exclusivo para tu hogar. </p>
+           
+        </div>
+
+        <div class="link">
+            <h3>Servicios</h3>
+            <ul>
+                <li><a href="#diseno-interiores">Diseño de interiores</a></li>
+                <li><a href="#garantia">Garantía</a></li>
+                <li><a href="#instalacion-profesional">Contacto</a></li>
+            </ul>
+        </div>
+
+        <div class="link">
+            <h3>Catálogo</h3>
+            <ul>
+                <li><a href="#productos">Nuestros productos</a></li>
+                
+            </ul>
+        </div>
+
+        <div class="link">
+            <h3>Contacto</h3>
+            <ul>
+                <li><a href="#contacto">Formulario de contacto</a></li>
+                <li><a href="tel:16646962526">WhatsApp</a></li>
+                
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        // Carrito de compras
+        document.addEventListener('DOMContentLoaded', function() {
+            const carrito = [];
+            const listaCarrito = document.getElementById('lista-carrito');
+            const totalCarrito = document.getElementById('total-carrito');
+            
+            // Agregar producto al carrito
+            document.querySelectorAll('.agregar-carrito').forEach(boton => {
+                boton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const producto = {
+                        id: this.getAttribute('data-id'),
+                        nombre: this.getAttribute('data-nombre'),
+                        precio: parseFloat(this.getAttribute('data-precio')),
+                        imagen: this.getAttribute('data-imagen')
+                    };
+                    
+                    carrito.push(producto);
+                    actualizarCarrito();
+                    
+                    // Mostrar feedback visual
+                    const feedback = document.createElement('div');
+                    feedback.textContent = `${producto.nombre} agregado al carrito`;
+                    feedback.style.position = 'fixed';
+                    feedback.style.bottom = '20px';
+                    feedback.style.right = '20px';
+                    feedback.style.backgroundColor = '#4CAF50';
+                    feedback.style.color = 'white';
+                    feedback.style.padding = '15px';
+                    feedback.style.borderRadius = '5px';
+                    feedback.style.zIndex = '1000';
+                    document.body.appendChild(feedback);
+                    
+                    setTimeout(() => {
+                        feedback.style.opacity = '0';
+                        setTimeout(() => document.body.removeChild(feedback), 500);
+                    }, 2000);
+                });
+            });
+            
+            // Vaciar carrito
+            document.getElementById('vaciar-carrito').addEventListener('click', function(e) {
+                e.preventDefault();
+                carrito.length = 0;
+                actualizarCarrito();
+            });
+            
+            // Comprar
+            document.getElementById('comprar-carrito').addEventListener('click', function(e) {
+                e.preventDefault();
+                if (carrito.length > 0) {
+                    alert('¡Compra realizada con éxito! Total: $' + calcularTotal());
+                    carrito.length = 0;
+                    actualizarCarrito();
+                } else {
+                    alert('El carrito está vacío');
+                }
+            });
+            
+            // Actualizar visualización del carrito
+            function actualizarCarrito() {
+                listaCarrito.querySelector('tbody').innerHTML = '';
+                
+                carrito.forEach(producto => {
+                    const fila = document.createElement('tr');
+                    fila.innerHTML = `
+                        <td><img src="${producto.imagen}" width="50"></td>
+                        <td>${producto.nombre}</td>
+                        <td>$${producto.precio}</td>
+                        <td><a href="#" class="eliminar-item" data-id="${producto.id}">×</a></td>
+                    `;
+                    listaCarrito.querySelector('tbody').appendChild(fila);
+                });
+                
+                // Agregar eventos a los botones eliminar
+                document.querySelectorAll('.eliminar-item').forEach(boton => {
+                    boton.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const id = this.getAttribute('data-id');
+                        const index = carrito.findIndex(p => p.id === id);
+                        if (index !== -1) {
+                            carrito.splice(index, 1);
+                            actualizarCarrito();
+                        }
+                    });
+                });
+                
+                totalCarrito.textContent = 'Total: $' + calcularTotal();
+            }
+            
+            // Calcular total del carrito
+            function calcularTotal() {
+                return carrito.reduce((total, producto) => total + producto.precio, 0).toFixed(2);
+            }
+            
+            // Cierra el menú móvil al hacer clic en un enlace
+            document.querySelectorAll('.navbar a').forEach(link => {
+                link.addEventListener('click', () => {
+                    document.getElementById('menu').checked = false;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
